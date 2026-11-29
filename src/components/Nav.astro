@@ -1,0 +1,19 @@
+---
+import Logo from "./Logo.astro";
+import { ctaNav, primaryNav, signInNav } from "../lib/nav";
+---
+
+<header class="ds-nav ds-container">
+  <div class="ds-nav__inner">
+    <Logo />
+    <nav aria-label="Main">
+      <ul class="ds-nav__links">
+        {primaryNav.map((item) => <li><a class="ds-nav__link" href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="ds-nav__actions">
+      <a class="ds-button ds-button--ghost nav-signin" href={signInNav.href}>{signInNav.label}</a>
+      <a class="ds-button" href={ctaNav.href} data-cta="nav">{ctaNav.label}</a>
+    </div>
+  </div>
+</header>

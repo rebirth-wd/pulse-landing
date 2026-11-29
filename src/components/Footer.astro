@@ -1,0 +1,35 @@
+---
+import Logo from "./Logo.astro";
+import { site } from "../site.config";
+import { ctaNav, primaryNav, signInNav } from "../lib/nav";
+const year = new Date().getFullYear();
+---
+
+<footer class="ds-footer">
+  <div class="ds-container">
+    <div class="ds-footer__grid">
+      <div>
+        <Logo />
+        <p>The back office for your website. Made by {site.maker} in {site.makerLocation}.</p>
+      </div>
+      <nav aria-labelledby="site-menu">
+        <h2 id="site-menu" tabindex="-1">Menu</h2>
+        <ul>
+          {primaryNav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-account">
+        <h2 id="footer-account">Account</h2>
+        <ul>
+          <li><a href={ctaNav.href} data-cta="footer">{ctaNav.label}</a></li>
+          <li><a href={signInNav.href}>{signInNav.label}</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          {site.contactEmail && <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>}
+        </ul>
+      </nav>
+    </div>
+    <div class="ds-footer__legal">
+      <p>© {year} {site.maker} · <a href="/privacy/">Privacy policy</a></p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,36 @@
+---
+import Icon from "./Icon.astro";
+import type { Plan } from "../content/site";
+import { signUpUrl } from "../site.config";
+interface Props {
+  plan: Plan;
+}
+const { plan } = Astro.props;
+const id = `plan-${plan.id}`;
+---
+
+<article class:list={["ds-card", "plan", plan.recommended && "plan--recommended"]} aria-labelledby={id} data-plan={plan.id}>
+  <header class="plan__head">
+    <h3 id={id}>{plan.name}</h3>
+    {plan.recommended && <span class="ds-badge ds-badge--new">Recommended</span>}
+    {!plan.available && <span class="ds-badge">Coming soon</span>}
+  </header>
+  <p class="plan__price">
+    <span class="plan__amount">${plan.price}</span>
+    <span class="plan__per">{plan.price === 0 ? "forever" : "per month"}</span>
+  </p>
+  <p class="plan__for">{plan.for}</p>
+  <ul class="check-list">
+    {plan.includes.map((i) => <li><Icon name="check" size={18} /> <span>{i}</span></li>)}
+    <li><Icon name="check" size={18} /> <span>{plan.seats}</span></li>
+  </ul>
+  {
+    plan.available ? (
+      <a class:list={["ds-button", !plan.recommended && "ds-button--soft"]} href={signUpUrl(plan.id)} data-cta={`plan-${plan.id}`}>
+        {plan.price === 0 ? "Start free" : `Choose ${plan.name}`}
+      </a>
+    ) : (
+      <p class="ds-hint plan__soon">Not on sale yet. Start on a plan that's ready today and move up later.</p>
+    )
+  }
+</article>

@@ -1,0 +1,18 @@
+/** Settings for the Pulse marketing site. Copy lives in src/content/; brand tokens in src/styles/tokens.css. */
+export const site = {
+  /** Canonical origin, no trailing slash. */
+  url: "https://rebirth-pulse-site.alexharris0079.workers.dev",
+  name: "Rebirth Pulse",
+  maker: "Rebirth Web Design",
+  makerLocation: "Bundaberg, Queensland",
+  /** The Pulse dashboard (sign in, sign up, plan choice). No trailing slash. */
+  dashboardUrl: "https://rebirth-pulse-dashboard.alexharris0079.workers.dev",
+  /** Public contact address shown in the footer and privacy policy. Empty hides the mailto links. */
+  contactEmail: "",
+  /** True once Rebirth Web Design is GST-registered; changes the price note only (D40). */
+  gst: false,
+} as const;
+
+/** Where "Start free" and the plan buttons go: dashboard sign-up, carrying the chosen plan. */
+export const signUpUrl = (plan: string = "free") => `${site.dashboardUrl}/sign-up?plan=${plan}`;
+export const signInUrl = `${site.dashboardUrl}/`;

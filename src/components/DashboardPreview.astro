@@ -1,0 +1,41 @@
+---
+/**
+ * A static picture of the Pulse lead inbox, built from the same design-system classes the dashboard uses.
+ * It is an illustration with sample data: marked up as one image for assistive tech, nothing in it is focusable.
+ */
+const leads = [
+  { initials: "SM", name: "Sample enquiry", meta: "Kitchen renovation · Bulimba · 12 min ago", badge: "new", label: "New", hot: true },
+  { initials: "JT", name: "Sample enquiry", meta: "Bathroom · Paddington · 3 h ago", badge: "contacted", label: "Contacted", hot: false },
+  { initials: "AK", name: "Sample enquiry", meta: "Ensuite · New Farm · yesterday", badge: "quoted", label: "Quoted", hot: false },
+  { initials: "RP", name: "Sample enquiry", meta: "Laundry · Ascot · 2 days ago", badge: "won", label: "Won", hot: false },
+];
+---
+
+<figure class="preview">
+  <div class="preview__frame" role="img" aria-label="The Pulse dashboard with sample data: 4 new enquiries, 1 waiting over 24 hours, 12 this month, and a list of enquiries marked new, contacted, quoted and won.">
+    <div class="preview__bar" aria-hidden="true">
+      <span class="preview__brand">Rebirth Pulse</span>
+      <span class="preview__tabs"><span data-on>Leads</span><span>Analytics</span><span>Content</span></span>
+    </div>
+    <div class="ds-kpis" aria-hidden="true">
+      <div class="ds-kpi"><span class="ds-kpi__value">4</span><span class="ds-kpi__label">New</span></div>
+      <div class="ds-kpi ds-kpi--alert"><span class="ds-kpi__value">1</span><span class="ds-kpi__label">Waiting 24 h+</span></div>
+      <div class="ds-kpi"><span class="ds-kpi__value">12</span><span class="ds-kpi__label">This month</span></div>
+    </div>
+    <div class="preview__leads" aria-hidden="true">
+      {
+        leads.map((l) => (
+          <div class="preview__lead">
+            <span class:list={["ds-avatar", l.hot && "ds-avatar--hot"]}>{l.initials}</span>
+            <span class="preview__who">
+              <b>{l.name}</b>
+              <span>{l.meta}</span>
+            </span>
+            <span class={`ds-badge ds-badge--${l.badge}`}>{l.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <figcaption class="ds-hint">Sample data, shown for illustration.</figcaption>
+</figure>
