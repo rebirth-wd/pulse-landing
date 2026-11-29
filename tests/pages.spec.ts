@@ -58,3 +58,21 @@ test("no horizontal scroll at phone width", async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), path).toBe(true);
   }
 });
+
+test("terms page is linked from the footer and carries the draft notice until legal review", async ({ page }) => {
+  await page.goto("/");
+  const link = page.locator(".ds-footer__legal").getByRole("link", { name: "Terms of service" });
+  await expect(link).toHaveAttribute("href", "/terms/");
+  await link.click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Terms of service");
+  await expect(page.locator("[data-legal-review]")).toContainText("Draft");
+  await expect(page.getByRole("heading", { name: "Your rights under the Australian Consumer Law" })).toBeVisible();
+  await expect(page.locator(".ds-prose")).toContainText("renews each month until you cancel");
+});
+
+test("modules and plans that have shipped are not marked Coming soon", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('#pricing [data-plan="site"]').getByText("Coming soon")).toHaveCount(0);
+  await expect(page.locator('[data-cta="plan-site"]')).toBeVisible();
+  await expect(page.locator('#pricing [data-plan="pro"]').getByText("Coming soon")).toHaveCount(1);
+});

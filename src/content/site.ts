@@ -10,6 +10,7 @@ export const modules: { key: ModuleKey; name: string; text: string; points: stri
     name: "Website analytics",
     text: "See how many people visit, which pages they read and where they come from.",
     points: ["Visitors and page views by day", "Top pages, referrers, devices and countries", "No cookie banner needed on sites we host"],
+    // Built in rebirth-pulse (D37) but no analytics provider has credentials in production yet. Flip once one is live.
     live: false,
   },
   {
@@ -24,7 +25,7 @@ export const modules: { key: ModuleKey; name: string; text: string; points: stri
     name: "Site content",
     text: "Update your own gallery, products and blog posts without calling a developer.",
     points: ["Add photos to your gallery", "Keep product names, photos and prices current", "Write and publish blog posts"],
-    live: false,
+    live: true,
   },
   {
     key: "ai",
@@ -66,7 +67,7 @@ export const plans: Plan[] = [
     for: "Keep your website up to date yourself.",
     includes: ["Everything in Leads", "Edit your gallery, products and blog"],
     seats: "5 people",
-    available: false,
+    available: true,
   },
   {
     id: "pro",
@@ -129,4 +130,5 @@ export const copy = {
   closing: { heading: "See what your website is doing", text: "Create a free account in a couple of minutes. No card needed." },
   notFound: { title: "Page not found", heading: "That page has moved or never existed", lead: "Head back to the home page to find what you need." },
   privacy: { title: "Privacy policy", description: "How Rebirth Pulse collects, uses and stores personal information." },
+  terms: { title: "Terms of service", description: "The terms for using Rebirth Pulse: plans, payment, cancelling, your content and our responsibilities." },
 };

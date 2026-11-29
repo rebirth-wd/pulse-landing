@@ -33,6 +33,7 @@ Playwright is pinned to `1.63.0` (with an `overrides` entry for `playwright-core
 - One call to action: "Start free". Prices are shown in full with currency, GST position and renewal terms (ACL).
 - WCAG 2.2 AA, reduced-motion aware, Lighthouse mobile 95+, works without JavaScript.
 - The privacy policy must name every provider that handles personal information. Update it when a module adds one.
+- `src/pages/terms.astro` is a plain-English draft that no lawyer has checked. It shows a "Draft" notice (`data-legal-review`, covered by a test); remove the notice and that test line only after Alex confirms a legal review. Keep its plan, renewal and cancelling wording in step with the pricing note and FAQ.
 
 ## Deploy
 

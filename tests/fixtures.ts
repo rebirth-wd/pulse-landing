@@ -11,4 +11,4 @@ export const test = base.extend({
 });
 export { expect };
 
-export const PAGES = ["/", "/privacy/"];
+export const PAGES = ["/", "/privacy/", "/terms/"];
