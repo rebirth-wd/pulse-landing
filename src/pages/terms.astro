@@ -1,0 +1,125 @@
+---
+/*
+ * DRAFT FOR LEGAL REVIEW. Plain-English template written from how Pulse works today (plans, monthly renewal, cancelling,
+ * tenant data). It has not been checked by a lawyer. Keep the notice below until it has, then remove it and this comment.
+ * Facts that must stay in step with the product: the pricing note on the home page, the FAQ answers on cancelling and
+ * downgrading, and privacy.astro.
+ */
+import Base from "../layouts/Base.astro";
+import { copy } from "../content/site";
+import { site } from "../site.config";
+const updated = new Date("2026-11-30");
+---
+
+<Base title={copy.terms.title} description={copy.terms.description}>
+  <div class="ds-container">
+    <header class="page-head">
+      <h1>Terms of service</h1>
+      <p class="ds-hint">Last updated {updated.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" })}</p>
+    </header>
+    <div class="ds-prose">
+      <p class="ds-alert" data-legal-review role="note">
+        <strong>Draft.</strong> These terms are being reviewed and may change before paid plans go on sale.
+      </p>
+      <p>
+        {site.name} is a service run by {site.maker}, {site.makerLocation} ("we", "us"). These terms apply when you create an account or use Pulse. If
+        you use Pulse for a business, you agree to them on behalf of that business.
+      </p>
+
+      <h2>Your account</h2>
+      <ul>
+        <li>Keep your sign-in details to yourself and tell us if you think someone else has used your account.</li>
+        <li>You are responsible for what the people you invite do in your business's account.</li>
+        <li>The details you give us must be accurate, including your business name and website address.</li>
+      </ul>
+
+      <h2>Plans and payment</h2>
+      <ul>
+        <li>The Free plan costs nothing and needs no card.</li>
+        <li>
+          Paid plans are charged in Australian dollars, monthly in advance, at the price shown when you choose the plan{
+            site.gst ? ", including GST" : ". No GST is charged"
+          }. Payment is taken by Stripe.
+        </li>
+        <li>A paid plan renews each month until you cancel.</li>
+        <li>If we change the price of your plan, we will tell you by email at least 30 days before the new price applies to you.</li>
+        <li>If a payment fails, we may move your account to the Free plan or pause it until the payment is made.</li>
+      </ul>
+
+      <h2>Changing or cancelling your plan</h2>
+      <p>
+        You can change or cancel your plan yourself from the Plan page at any time. When you cancel a paid plan it stays on until the end of the month
+        you have paid for, then your account moves to the Free plan. We do not refund part of a month, except where the Australian Consumer Law
+        requires a refund.
+      </p>
+
+      <h2>Your content and your customers' details</h2>
+      <ul>
+        <li>What you and your customers put into Pulse stays yours. This includes enquiries, photos, products and blog posts.</li>
+        <li>You give us permission to store and process it so we can run the service for you, and to show your published content on your website.</li>
+        <li>You must have the right to use anything you upload, including photos.</li>
+        <li>
+          You are responsible for telling your own customers how you use their details, and for following the privacy and spam laws that apply to
+          your business. Our <a href="/privacy/">privacy policy</a> explains what we do with the information we hold.
+        </li>
+        <li>If you move to the Free plan, your enquiries are kept. You can ask us to close your account and delete its data.</li>
+      </ul>
+
+      <h2>Fair use</h2>
+      <p>You must not use Pulse to:</p>
+      <ul>
+        <li>break the law, or send spam or misleading messages;</li>
+        <li>store or publish content that is unlawful, harmful or infringes someone else's rights;</li>
+        <li>try to get into another business's account or data, or disrupt the service;</li>
+        <li>resell Pulse without our written agreement.</li>
+      </ul>
+      <p>We may suspend an account that does any of these. Where we reasonably can, we will tell you first and give you a chance to fix it.</p>
+
+      <h2>The service</h2>
+      <ul>
+        <li>We work to keep Pulse running and your data safe, but we do not promise it will be available without interruption or free of errors.</li>
+        <li>Pulse relies on other providers, listed in our <a href="/privacy/">privacy policy</a>. Their outages can affect Pulse.</li>
+        <li>Website statistics come from the analytics service you connect. We show them as we receive them.</li>
+        <li>We may add, change or remove features. If we remove something you pay for, we will tell you beforehand and you can cancel.</li>
+      </ul>
+
+      <h2>Your rights under the Australian Consumer Law</h2>
+      <p>
+        Nothing in these terms removes or limits rights you have under the Australian Consumer Law that cannot be removed or limited, including the
+        consumer guarantees.
+      </p>
+
+      <h2>Our liability</h2>
+      <p>
+        Subject to the section above and to the extent the law allows, we are not liable for lost profit, lost business or other indirect loss from
+        using Pulse, and our total liability to you is limited to the amount you paid us for Pulse in the 12 months before the claim arose.
+      </p>
+
+      <h2>Ending these terms</h2>
+      <p>
+        You can stop using Pulse at any time and ask us to close your account. We may close an account that seriously or repeatedly breaks these terms. If we
+        stop offering Pulse, we will give you at least 30 days' notice and a way to get a copy of your data.
+      </p>
+
+      <h2>Changes to these terms</h2>
+      <p>
+        We may update these terms. If a change matters to you, we will tell you by email or in the dashboard at least 30 days before it applies. If
+        you keep using Pulse after that, the new terms apply.
+      </p>
+
+      <h2>Governing law</h2>
+      <p>These terms are governed by the law of Queensland, Australia.</p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about these terms go to {site.maker}{
+          site.contactEmail && (
+            <>
+              {" "}at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            </>
+          )
+        }.
+      </p>
+    </div>
+  </div>
+</Base>
