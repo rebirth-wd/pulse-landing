@@ -1,0 +1,40 @@
+{
+  "name": "pulse-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "eslint .",
+    "typecheck": "astro check",
+    "test": "playwright test",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@rebirth-wd/design-system": "^0.3.0",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
+    "chrome-launcher": "^1.2.3",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.14.0",
+    "lighthouse": "^13.6.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "wrangler": "^4.169.0"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}

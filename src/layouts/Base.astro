@@ -1,0 +1,67 @@
+---
+import "@rebirth-wd/design-system/styles.css";
+import "../styles/tokens.css";
+import "../styles/site.css";
+import { getImage } from "astro:assets";
+import { themes } from "@rebirth-wd/design-system";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Dock from "../components/Dock.astro";
+import MenuSheet from "../components/MenuSheet.astro";
+import ogDefault from "../assets/og-default.png";
+import { site } from "../site.config";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD objects for this page (the Organization is always included). */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description, schema = [], noindex = false } = Astro.props;
+const fullTitle = Astro.url.pathname === "/" ? `${site.name} | ${title}` : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const ogUrl = new URL((await getImage({ src: ogDefault, format: "png", width: 1200 })).src, site.url).toString();
+const org = { "@type": "Organization", "@id": `${site.url}/#org`, name: site.maker, url: site.url };
+// "<" is escaped so content can never close the script element.
+const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": [org, ...schema] }).replace(/</g, "\\u003c");
+
+// Preload the two self-hosted variable fonts (latin subset) so text renders in brand type on first paint.
+const fonts = Object.values(import.meta.glob<string>("../styles/fonts/*.woff2", { query: "?url", import: "default", eager: true }));
+---
+
+<!doctype html>
+<html lang="en-AU" data-theme="pulse">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.dataset.js = "";</script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {fonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <meta name="theme-color" content={themes.pulse.bg} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={ld} />
+  </head>
+  <body class="ds-root ds-has-dock">
+    <a class="ds-skip-link" href="#main">Skip to content</a>
+    <Nav />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <Dock />
+    <MenuSheet />
+  </body>
+</html>

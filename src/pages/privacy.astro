@@ -1,0 +1,57 @@
+---
+import Base from "../layouts/Base.astro";
+import { copy } from "../content/site";
+import { site } from "../site.config";
+const updated = new Date("2026-11-30");
+---
+
+<Base title={copy.privacy.title} description={copy.privacy.description}>
+  <div class="ds-container">
+    <header class="page-head">
+      <h1>Privacy policy</h1>
+      <p class="ds-hint">Last updated {updated.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" })}</p>
+    </header>
+    <div class="ds-prose">
+      <p>
+        {site.name} is run by {site.maker}, {site.makerLocation}. This policy explains what personal information we collect, why, and what you can do
+        about it. We handle personal information in line with the Australian Privacy Principles in the Privacy Act 1988 (Cth).
+      </p>
+      <h2>What we collect</h2>
+      <ul>
+        <li><strong>Your account:</strong> your name, email address, business name and the people you invite to your business.</li>
+        <li><strong>Billing:</strong> if you choose a paid plan, your payment is taken by Stripe. We never see or store your card number.</li>
+        <li>
+          <strong>Enquiries from your website:</strong> what your customers type into your enquiry form (such as name, email, phone and message) and the
+          pages they viewed before sending it. You are responsible for telling your customers how you use their details. We store them for you.
+        </li>
+        <li><strong>Website statistics:</strong> daily totals only, such as visitor counts and top pages. We do not store profiles of individual visitors.</li>
+      </ul>
+      <h2>This website</h2>
+      <p>This website has no forms, sets no cookies and runs no advertising or tracking scripts.</p>
+      <h2>Why we collect it</h2>
+      <p>To run your Pulse account, show you your enquiries and statistics, send you alerts about new enquiries, take payment for paid plans and give you support. We do not sell personal information or use it for advertising.</p>
+      <h2>Who helps us run Pulse</h2>
+      <p>We use these providers to deliver the service. Some store or process information outside Australia, including in the United States:</p>
+      <ul>
+        <li>Cloudflare (hosting and security)</li>
+        <li>Neon (database, stored in Sydney)</li>
+        <li>Clerk (sign-in and accounts)</li>
+        <li>Resend (email alerts)</li>
+        <li>Stripe (payments, paid plans only)</li>
+      </ul>
+      <h2>Keeping and deleting information</h2>
+      <p>We keep your information while your account is open. You can ask us to correct it, give you a copy, or delete your account and its data.</p>
+      <h2>Contact and complaints</h2>
+      <p>
+        To ask a question, see or correct your information, or make a complaint, contact {site.maker}{
+          site.contactEmail && (
+            <>
+              {" "}at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            </>
+          )
+        }. If you are not happy with our response, you can contact the Office of the Australian Information Commissioner at
+        <a href="https://www.oaic.gov.au/">oaic.gov.au</a>.
+      </p>
+    </div>
+  </div>
+</Base>

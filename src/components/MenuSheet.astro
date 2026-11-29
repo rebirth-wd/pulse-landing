@@ -1,0 +1,36 @@
+---
+/** Mobile menu sheet, opened from the dock. Without JS the dock's Menu link jumps to the footer menu. */
+import Icon from "./Icon.astro";
+import { ctaNav, primaryNav, signInNav } from "../lib/nav";
+---
+
+<dialog class="ds-dialog menu-sheet" id="menu-dialog" aria-labelledby="menu-title">
+  <div class="menu-sheet__head">
+    <h2 id="menu-title">Menu</h2>
+    <form method="dialog"><button class="ds-button ds-button--ghost" type="submit"><Icon name="close" size={18} /> Close</button></form>
+  </div>
+  <nav aria-labelledby="menu-title">
+    <ul class="ds-dialog__list">
+      {primaryNav.map((i) => <li><a class="ds-dialog__item" href={i.href}>{i.label}</a></li>)}
+      <li><a class="ds-dialog__item" href={signInNav.href}>{signInNav.label}</a></li>
+      <li><a class="ds-dialog__item" href={ctaNav.href}>{ctaNav.label}</a></li>
+    </ul>
+  </nav>
+</dialog>
+
+<script>
+  const menu = document.getElementById("menu-dialog") as HTMLDialogElement;
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-menu-open]")) {
+    a.setAttribute("role", "button");
+    a.setAttribute("aria-haspopup", "dialog");
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      menu.showModal();
+    });
+  }
+  // In-page links close the sheet so the section is visible.
+  for (const a of menu.querySelectorAll("a")) a.addEventListener("click", () => menu.close());
+  menu.addEventListener("click", (e) => {
+    if (e.target === menu) menu.close();
+  });
+</script>

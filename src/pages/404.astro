@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { copy } from "../content/site";
+const p = copy.notFound;
+---
+
+<Base title={p.title} description={p.lead} noindex>
+  <div class="ds-container">
+    <header class="page-head">
+      <span class="ds-eyebrow">404</span>
+      <h1>{p.heading}</h1>
+      <p class="lede">{p.lead}</p>
+      <p><a class="ds-button" href="/">Back to home</a></p>
+    </header>
+  </div>
+</Base>
