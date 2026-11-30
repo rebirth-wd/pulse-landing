@@ -36,3 +36,19 @@ jobs:
           fi
           npx wrangler deploy
           echo "### Deployed" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check the live site
+        # Reads the site address from src/site.config.ts and fails the run if the live pages do not answer.
+        run: |
+          URL=$(grep -oE 'url: "https://[^"]+"' src/site.config.ts | head -1 | cut -d'"' -f2)
+          for path in / /privacy/ /terms/; do
+            for i in 1 2 3 4 5 6; do
+              code=$(curl -s -o page.html -w '%{http_code}' "$URL$path" || true)
+              [ "$code" = "200" ] && break
+              sleep 10
+            done
+            echo "$URL$path -> $code"
+            [ "$code" = "200" ] || { echo "::error::$URL$path answered $code after deploy"; exit 1; }
+          done
+          curl -s "$URL/" | grep -q "Start free" || { echo "::error::The live home page has no Start free button"; exit 1; }
+          curl -s "$URL/" | grep -q "data-payments-closed" && echo "Live home page shows the payments-not-on-yet notice"
+          echo "Live at $URL" >> "$GITHUB_STEP_SUMMARY"

@@ -51,7 +51,7 @@ Playwright is pinned to `1.63.0` (with an `overrides` entry for `playwright-core
 
 ## Deploy
 
-`.github/workflows/deploy.yml` runs `wrangler deploy` on push to `main` and on "Run workflow". It needs the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and fails with a clear message without them, so a green run always means a real deploy. Worker name `rebirth-pulse-site`.
+`.github/workflows/deploy.yml` runs `wrangler deploy` on push to `main` and on "Run workflow". It needs the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and fails with a clear message without them, so a green run always means a real deploy. After deploying it fetches `/`, `/privacy/` and `/terms/` from `site.url` and fails if any does not answer 200. Worker name `rebirth-pulse-site`.
 
 ## Security checks
 
