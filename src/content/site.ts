@@ -1,5 +1,5 @@
 /**
- * All landing-page copy. Plans mirror the catalogue in rebirth-pulse `packages/shared/src/plans.ts` (D32):
+ * All landing-page copy. Plans mirror the catalogue in pulse-app `packages/shared/src/plans.ts` (D32):
  * change the two together. `available: false` shows "Coming soon" and the button starts the Free plan instead.
  */
 export type ModuleKey = "analytics" | "enquiries" | "content" | "ai";
@@ -10,7 +10,7 @@ export const modules: { key: ModuleKey; name: string; text: string; points: stri
     name: "Website analytics",
     text: "See how many people visit, which pages they read and where they come from.",
     points: ["Visitors and page views by day", "Top pages, referrers, devices and countries", "No cookie banner needed on sites we host"],
-    // Built in rebirth-pulse (D37) but no analytics provider has credentials in production yet. Flip once one is live.
+    // Built in pulse-app (D37) but no analytics provider has credentials in production yet. Flip once one is live.
     live: false,
   },
   {

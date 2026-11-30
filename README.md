@@ -1,6 +1,6 @@
-# pulse-site
+# pulse-landing
 
-The marketing site for [Rebirth Pulse](https://github.com/rebirth-wd/rebirth-pulse): the back office for a small business website. Astro 7 on Cloudflare Workers static assets, styled with `@rebirth-wd/design-system`.
+The marketing site for [Rebirth Pulse](https://github.com/rebirth-wd/pulse-app): the back office for a small business website. Astro 7 on Cloudflare Workers static assets, styled with `@rebirth-wd/design-system`.
 
 ```
 npm ci
