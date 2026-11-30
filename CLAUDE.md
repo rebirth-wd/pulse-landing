@@ -2,6 +2,10 @@
 
 Marketing landing page for Rebirth Pulse. One job: get a small business to press "Start free" and land in the dashboard's sign-up with a plan chosen. Cross-repo rules (budget, workflow, compliance) are in the project instructions; decisions are in rebirth-wd/rebirth-pulse DECISIONS.md (site: D8, D13, D14; plans: D32-D36).
 
+## Autonomy
+
+Never stop to ask Alex, and never leave work waiting on a decision card. Make the call, pick the simplest reversible option, record it in rebirth-pulse DECISIONS.md and keep building. Anything that needs Alex's hands (accounts, real secrets, payment, domain verification, legal review) is built pluggable behind config and mocks and goes in a "Needs Alex" list in the final report. Budget is $0: never spend money or call a paid service live; build it switched off. When one option needs Alex and another doesn't, build the one that doesn't now.
+
 ## Stack
 
 - Astro 7, static output, Cloudflare Workers static assets. No Worker script, no forms, no cookies, no third-party requests (a test enforces the last two).
@@ -33,7 +37,7 @@ Playwright is pinned to `1.63.0` (with an `overrides` entry for `playwright-core
 - One call to action: "Start free". Prices are shown in full with currency, GST position and renewal terms (ACL).
 - WCAG 2.2 AA, reduced-motion aware, Lighthouse mobile 95+, works without JavaScript.
 - The privacy policy must name every provider that handles personal information. Update it when a module adds one.
-- `src/pages/terms.astro` is a plain-English draft that no lawyer has checked. It shows a "Draft" notice (`data-legal-review`, covered by a test); remove the notice and that test line only after Alex confirms a legal review. Keep its plan, renewal and cancelling wording in step with the pricing note and FAQ.
+- `src/pages/terms.astro` is a plain-English draft that no lawyer has checked. It shows a "Draft" notice (`data-legal-review`, covered by a test); legal review is a "Needs Alex" item, so the notice and that test line stay until a review is recorded in rebirth-pulse DECISIONS.md. Keep its plan, renewal and cancelling wording in step with the pricing note and FAQ.
 
 ## Deploy
 
