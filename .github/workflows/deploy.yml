@@ -25,10 +25,14 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: wrangler deploy
-        # Skips with a warning until the two repo secrets exist, so main stays green before the first deploy.
+        # Fails, rather than passing quietly, when the two repo secrets are missing: a green run always means the
+        # site was really deployed (D45).
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::warning::Not deployed: add the repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, then run this workflow again."
-            exit 0
+            echo "::error::Not deployed: add the repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (Settings > Secrets and variables > Actions), then run this workflow again."
+            echo "### Not deployed" >> "$GITHUB_STEP_SUMMARY"
+            echo "The repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are missing." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
           npx wrangler deploy
+          echo "### Deployed" >> "$GITHUB_STEP_SUMMARY"

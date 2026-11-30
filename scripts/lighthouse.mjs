@@ -10,7 +10,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:4321";
 const MIN = Number(process.env.LH_MIN ?? 95);
-const pages = (process.env.LH_PAGES ?? "/,/privacy/").split(",");
+const pages = (process.env.LH_PAGES ?? "/,/privacy/,/terms/").split(",");
 const chrome = await launch({ chromePath: process.env.CHROME_PATH ?? chromium.executablePath(), chromeFlags: ["--headless=new", "--no-sandbox"] });
 mkdirSync("lighthouse", { recursive: true });
 const rows = [];

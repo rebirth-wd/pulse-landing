@@ -11,6 +11,11 @@ export const site = {
   contactEmail: "",
   /** True once Rebirth Web Design is GST-registered; changes the price note only (D40). */
   gst: false,
+  /**
+   * True once online payments are switched on in the dashboard (pulse-app `BILLING_MODE` is not "off").
+   * While false, paid plans say that payments open soon and their buttons start a Free account.
+   */
+  paymentsOpen: false,
 } as const;
 
 /** Where "Start free" and the plan buttons go: dashboard sign-up, carrying the chosen plan. */
