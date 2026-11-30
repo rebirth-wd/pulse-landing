@@ -26,7 +26,7 @@ jobs:
       - run: npm run build
       - name: wrangler deploy
         # Fails, rather than passing quietly, when the two repo secrets are missing: a green run always means the
-        # site was really deployed (D45).
+        # site was really deployed (D53).
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::error::Not deployed: add the repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (Settings > Secrets and variables > Actions), then run this workflow again."
