@@ -10,7 +10,8 @@ export const modules: { key: ModuleKey; name: string; text: string; points: stri
     name: "Website analytics",
     text: "See how many people visit, which pages they read and where they come from.",
     points: ["Visitors and page views by day", "Top pages, referrers, devices and countries", "No cookie banner needed on sites we host"],
-    // Built in pulse-app (D37) but no analytics provider has credentials in production yet. Flip once one is live.
+    // Built in pulse-app (D37) but no analytics provider has credentials in production yet. Flip once one is live:
+    // the Free plan, the hero and the "how it works" steps below then promise visitor statistics again (D53).
     live: false,
   },
   {
@@ -48,8 +49,19 @@ export interface Plan {
   recommended?: boolean;
 }
 
+/** False while website analytics is "Coming soon": the page must not promise visitor statistics until it is on (D53). */
+export const analyticsLive = modules.some((m) => m.key === "analytics" && m.live);
+
 export const plans: Plan[] = [
-  { id: "free", name: "Free", price: 0, for: "See what your website is doing.", includes: ["Website analytics"], seats: "1 person", available: true },
+  {
+    id: "free",
+    name: "Free",
+    price: 0,
+    for: analyticsLive ? "See what your website is doing." : "Set up your account and look around.",
+    includes: analyticsLive ? ["Website analytics"] : ["Your Pulse account and dashboard", "Website analytics when it arrives (coming soon)"],
+    seats: "1 person",
+    available: true,
+  },
   {
     id: "leads",
     name: "Leads",
@@ -83,10 +95,14 @@ export const plans: Plan[] = [
 export const copy = {
   home: {
     title: "The back office for your website",
-    description: "Rebirth Pulse shows who visits your website, catches every enquiry and lets you update your own content. Start free, no card needed.",
+    description: analyticsLive
+      ? "Rebirth Pulse shows who visits your website, catches every enquiry and lets you update your own content. Start free, no card needed."
+      : "Rebirth Pulse catches every enquiry from your website and lets you update your own content. Start free, no card needed.",
     eyebrow: "For Australian small businesses",
     heading: ["Know what your website is", "doing for your business."],
-    lead: "Pulse is the back office for your website. See your visitors, catch every enquiry and keep your content fresh, all in one place.",
+    lead: analyticsLive
+      ? "Pulse is the back office for your website. See your visitors, catch every enquiry and keep your content fresh, all in one place."
+      : "Pulse is the back office for your website. Catch every enquiry and keep your content fresh, all in one place. Visitor statistics are coming soon.",
     cta: "Start free",
     ctaHint: "Free plan, no card needed.",
     trust: [
@@ -103,13 +119,16 @@ export const copy = {
       { title: "Create your account", text: "Sign up with your email and name your business." },
       { title: "Choose a plan", text: "Start on Free. Move up or down whenever you like." },
       { title: "Connect your website", text: "Tell us your website address and we'll help you connect it." },
-      { title: "Open your dashboard", text: "Your visitors and enquiries show up in one place, on your phone or computer." },
+      { title: "Open your dashboard", text: `${analyticsLive ? "Your visitors and enquiries" : "Your enquiries"} show up in one place, on your phone or computer.` },
     ],
   },
   pricing: {
     eyebrow: "Pricing",
     heading: "Simple monthly pricing",
     lead: "Every plan includes the ones before it. No lock-in contract.",
+    /** Shown above the plans while `site.paymentsOpen` is false. */
+    paymentsClosed: "Online payments aren't switched on yet, so every account starts on Free today. Nothing is charged.",
+    paymentsClosedHint: "Payments open soon. Start free now and move up when they do.",
   },
   managed: {
     heading: "Want us to build and run your website too?",
@@ -127,7 +146,7 @@ export const copy = {
       { id: "soon", q: "When do the 'coming soon' tools arrive?", a: "We don't promise dates. A plan is only sold once everything in it works. Until then you can start on a plan that's ready today." },
     ],
   },
-  closing: { heading: "See what your website is doing", text: "Create a free account in a couple of minutes. No card needed." },
+  closing: { heading: analyticsLive ? "See what your website is doing" : "Get your website's back office ready", text: "Create a free account in a couple of minutes. No card needed." },
   notFound: { title: "Page not found", heading: "That page has moved or never existed", lead: "Head back to the home page to find what you need." },
   privacy: { title: "Privacy policy", description: "How Rebirth Pulse collects, uses and stores personal information." },
   terms: { title: "Terms of service", description: "The terms for using Rebirth Pulse: plans, payment, cancelling, your content and our responsibilities." },

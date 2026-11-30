@@ -16,7 +16,7 @@ const app = {
   description: p.description,
   url: site.url,
   provider: { "@id": `${site.url}/#org` },
-  offers: plans.filter((pl) => pl.available).map((pl) => ({ "@type": "Offer", name: pl.name, price: String(pl.price), priceCurrency: "AUD" })),
+  offers: plans.filter((pl) => pl.available && (pl.price === 0 || site.paymentsOpen)).map((pl) => ({ "@type": "Offer", name: pl.name, price: String(pl.price), priceCurrency: "AUD" })),
 };
 const faqSchema = {
   "@type": "FAQPage",
@@ -70,6 +70,7 @@ const faqSchema = {
 
   <section class="ds-section ds-container" id="pricing" aria-labelledby="pricing-title">
     <SectionHead eyebrow={copy.pricing.eyebrow} heading={copy.pricing.heading} lead={copy.pricing.lead} id="pricing-title" />
+    {!site.paymentsOpen && <p class="ds-alert payments-closed" role="note" data-payments-closed>{copy.pricing.paymentsClosed}</p>}
     <div class="ds-grid plans">
       {plans.map((pl) => <PlanCard plan={pl} />)}
     </div>

@@ -59,7 +59,10 @@
   .plan__price { display: flex; align-items: baseline; gap: var(--ds-space-2); }
   .plan__amount { font-family: var(--ds-font-display); font-size: var(--ds-text-3); font-weight: 800; line-height: 1; }
   .plan__per, .plan__for { color: var(--ds-color-text-muted); }
+  .plan__action { display: grid; gap: var(--ds-space-2); }
+  .plan__action > * { margin: 0; }
   .plan .ds-button { justify-self: stretch; justify-content: center; text-align: center; }
+  .payments-closed { margin-block: 0 var(--ds-space-5); }
   .pricing-note { margin-block-start: var(--ds-space-5); color: var(--ds-color-text-muted); }
 
   .split { display: grid; gap: var(--ds-space-7); grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }

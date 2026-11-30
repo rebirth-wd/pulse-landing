@@ -1,6 +1,5 @@
-/* Clone-and-swap file 2 of 4: client brand. Fonts (self-hosted, OFL, files next to this one) and
-   overrides of @rebirth-wd/design-system tokens. Override only --ds-* variables, only inside @layer ds.brand.
-   The demo uses Subtropic defaults (D14) with the fonts' variable names. */
+/* Fonts (self-hosted, OFL, files next to this one) and overrides of @rebirth-wd/design-system tokens.
+   Override only --ds-* variables, only inside @layer ds.brand. The Pulse theme (data-theme="pulse") needs none today. */
 @font-face {
   font-family: "Figtree";
   font-style: normal;

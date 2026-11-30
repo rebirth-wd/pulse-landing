@@ -1,12 +1,15 @@
 ---
 import Icon from "./Icon.astro";
-import type { Plan } from "../content/site";
-import { signUpUrl } from "../site.config";
+import { copy, type Plan } from "../content/site";
+import { signUpUrl, site } from "../site.config";
 interface Props {
   plan: Plan;
 }
 const { plan } = Astro.props;
 const id = `plan-${plan.id}`;
+// A paid plan cannot be bought while payments are off: say so on the card, and the button starts a Free account.
+// The plan id still travels to sign-up, so the dashboard can tell the person which plan they asked for.
+const closed = plan.price > 0 && !site.paymentsOpen;
 ---
 
 <article class:list={["ds-card", "plan", plan.recommended && "plan--recommended"]} aria-labelledby={id} data-plan={plan.id}>
@@ -26,9 +29,12 @@ const id = `plan-${plan.id}`;
   </ul>
   {
     plan.available ? (
-      <a class:list={["ds-button", !plan.recommended && "ds-button--soft"]} href={signUpUrl(plan.id)} data-cta={`plan-${plan.id}`}>
-        {plan.price === 0 ? "Start free" : `Choose ${plan.name}`}
-      </a>
+      <div class="plan__action">
+        {closed && <p class="ds-hint" data-payments-closed>{copy.pricing.paymentsClosedHint}</p>}
+        <a class:list={["ds-button", !plan.recommended && "ds-button--soft"]} href={signUpUrl(plan.id)} data-cta={`plan-${plan.id}`}>
+          {plan.price === 0 || closed ? "Start free" : `Choose ${plan.name}`}
+        </a>
+      </div>
     ) : (
       <p class="ds-hint plan__soon">Not on sale yet. Start on a plan that's ready today and move up later.</p>
     )
