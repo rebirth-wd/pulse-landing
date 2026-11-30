@@ -1,4 +1,6 @@
 import { expect, PAGES, test } from "./fixtures";
+import { analyticsLive, plans } from "../src/content/site";
+import { site } from "../src/site.config";
 
 for (const path of PAGES) {
   test(`${path} renders with one h1, meta, canonical and valid JSON-LD`, async ({ page }) => {
@@ -17,11 +19,13 @@ for (const path of PAGES) {
   });
 }
 
-test("home publishes SoftwareApplication offers for plans on sale and FAQPage for every question", async ({ page }) => {
+test("home publishes SoftwareApplication offers for plans that can be had today and FAQPage for every question", async ({ page }) => {
   await page.goto("/");
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
   const app = ld["@graph"].find((t: { "@type": string }) => t["@type"] === "SoftwareApplication");
-  await expect(page.locator("[data-plan] a.ds-button")).toHaveCount(app.offers.length);
+  // An offer is a plan a person can get right now: on sale, and free or payable (D45).
+  const obtainable = plans.filter((p) => p.available && (p.price === 0 || site.paymentsOpen));
+  expect(app.offers.map((o: { name: string }) => o.name)).toEqual(obtainable.map((p) => p.name));
   const faq = ld["@graph"].find((t: { "@type": string }) => t["@type"] === "FAQPage");
   await expect(page.locator(".ds-faq details")).toHaveCount(faq.mainEntity.length);
 });
@@ -75,4 +79,20 @@ test("modules and plans that have shipped are not marked Coming soon", async ({ 
   await expect(page.locator('#pricing [data-plan="site"]').getByText("Coming soon")).toHaveCount(0);
   await expect(page.locator('[data-cta="plan-site"]')).toBeVisible();
   await expect(page.locator('#pricing [data-plan="pro"]').getByText("Coming soon")).toHaveCount(1);
+});
+
+test("visitor statistics are only promised while website analytics is on", async ({ page }) => {
+  await page.goto("/");
+  const free = page.locator('#pricing [data-plan="free"]');
+  const soon = page.locator('[data-module="analytics"]').getByText("Coming soon");
+  if (analyticsLive) {
+    await expect(soon).toHaveCount(0);
+    await expect(free).toContainText("Website analytics");
+  } else {
+    await expect(soon).toHaveCount(1);
+    await expect(free).toContainText("coming soon");
+    await expect(page.locator(".hero")).not.toContainText(/see your visitors/i);
+    await expect(page.locator(".hero")).toContainText("Visitor statistics are coming soon");
+    expect(await page.locator('meta[name="description"]').getAttribute("content")).not.toMatch(/who visits/i);
+  }
 });

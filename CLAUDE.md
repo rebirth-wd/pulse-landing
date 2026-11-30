@@ -37,8 +37,8 @@ Playwright is pinned to `1.63.0` (with an `overrides` entry for `playwright-core
 
 ## Where things live
 
-- `src/site.config.ts`: site URL, dashboard URL, contact email, GST flag. `signUpUrl(plan)` builds every call-to-action link: `<dashboard>/sign-up?plan=<id>`. The dashboard reads `plan` and shows its plan step.
-- `src/content/site.ts`: all copy, the four modules and the four plans. Plans mirror `packages/shared/src/plans.ts` in pulse-app; change both together. A module with `live: false` or a plan with `available: false` shows "Coming soon" and the plan gets no buy button. Flip them only when the module has shipped in pulse-app.
+- `src/site.config.ts`: site URL, dashboard URL, contact email, GST flag, and `paymentsOpen` (false while pulse-app `BILLING_MODE` is `off`: the pricing section says payments are not on yet and paid-plan buttons read "Start free"; set it true in the same change that switches billing on). `signUpUrl(plan)` builds every call-to-action link: `<dashboard>/sign-up?plan=<id>`. The dashboard reads `plan` and shows its plan step.
+- `src/content/site.ts`: all copy, the four modules and the four plans. Plans mirror `packages/shared/src/plans.ts` in pulse-app; change both together. A module with `live: false` or a plan with `available: false` shows "Coming soon" and the plan gets no buy button. Flip them only when the module has shipped in pulse-app. `tests/plans.spec.ts` compares plan ids, names, seats and availability with the published `@rebirth-wd/shared` (a devDependency: bump it when pulse-app releases a plan change); prices are not in that package, so keep them in step with `BILLING_PRICES_AUD` by hand. While the analytics module is `live: false` (no analytics provider has credentials in production), the Free plan, hero and steps do not promise visitor statistics (`analyticsLive`, D45).
 - `src/components/DashboardPreview.astro`: an illustration built from dashboard classes, with sample data and a visible "Sample data" caption.
 
 ## Rules
@@ -51,4 +51,4 @@ Playwright is pinned to `1.63.0` (with an `overrides` entry for `playwright-core
 
 ## Deploy
 
-`.github/workflows/deploy.yml` runs `wrangler deploy` on push to `main` and on "Run workflow". It needs the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and skips with a warning without them. Worker name `rebirth-pulse-site`.
+`.github/workflows/deploy.yml` runs `wrangler deploy` on push to `main` and on "Run workflow". It needs the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and fails with a clear message without them, so a green run always means a real deploy. Worker name `rebirth-pulse-site`.
