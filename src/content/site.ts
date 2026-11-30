@@ -11,7 +11,7 @@ export const modules: { key: ModuleKey; name: string; text: string; points: stri
     text: "See how many people visit, which pages they read and where they come from.",
     points: ["Visitors and page views by day", "Top pages, referrers, devices and countries", "No cookie banner needed on sites we host"],
     // Built in pulse-app (D37) but no analytics provider has credentials in production yet. Flip once one is live:
-    // the Free plan, the hero and the "how it works" steps below then promise visitor statistics again (D48).
+    // the Free plan, the hero and the "how it works" steps below then promise visitor statistics again (D53).
     live: false,
   },
   {
@@ -49,7 +49,7 @@ export interface Plan {
   recommended?: boolean;
 }
 
-/** False while website analytics is "Coming soon": the page must not promise visitor statistics until it is on (D48). */
+/** False while website analytics is "Coming soon": the page must not promise visitor statistics until it is on (D53). */
 export const analyticsLive = modules.some((m) => m.key === "analytics" && m.live);
 
 export const plans: Plan[] = [

@@ -23,7 +23,7 @@ test("home publishes SoftwareApplication offers for plans that can be had today 
   await page.goto("/");
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
   const app = ld["@graph"].find((t: { "@type": string }) => t["@type"] === "SoftwareApplication");
-  // An offer is a plan a person can get right now: on sale, and free or payable (D48).
+  // An offer is a plan a person can get right now: on sale, and free or payable (D53).
   const obtainable = plans.filter((p) => p.available && (p.price === 0 || site.paymentsOpen));
   expect(app.offers.map((o: { name: string }) => o.name)).toEqual(obtainable.map((p) => p.name));
   const faq = ld["@graph"].find((t: { "@type": string }) => t["@type"] === "FAQPage");
