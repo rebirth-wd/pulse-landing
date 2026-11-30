@@ -52,3 +52,7 @@ Playwright is pinned to `1.63.0` (with an `overrides` entry for `playwright-core
 ## Deploy
 
 `.github/workflows/deploy.yml` runs `wrangler deploy` on push to `main` and on "Run workflow". It needs the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and fails with a clear message without them, so a green run always means a real deploy. Worker name `rebirth-pulse-site`.
+
+## Security checks
+
+`.github/workflows/security.yml`: CodeQL on every change and weekly, plus an audit of shipped packages that opens an issue when the weekly run finds a high or critical vulnerability. `SECURITY.md` and `public/.well-known/security.txt` tell researchers where to report; `tests/security.spec.ts` fails when the file's `Expires` date is under 30 days away, so move the date forward then.
