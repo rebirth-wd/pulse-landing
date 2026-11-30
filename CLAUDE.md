@@ -1,14 +1,14 @@
-# pulse-site
+# pulse-landing
 
-Marketing landing page for Rebirth Pulse. One job: get a small business to press "Start free" and land in the dashboard's sign-up with a plan chosen. Cross-repo rules (budget, workflow, compliance) are in the project instructions; decisions are in rebirth-wd/rebirth-pulse DECISIONS.md (site: D8, D13, D14; plans: D32-D36).
+Marketing landing page for Rebirth Pulse. One job: get a small business to press "Start free" and land in the dashboard's sign-up with a plan chosen. Cross-repo rules (budget, workflow, compliance) are in the project instructions; decisions are in rebirth-wd/pulse-app DECISIONS.md (site: D8, D13, D14; plans: D32-D36).
 
 ## Autonomy
 
-Never stop to ask Alex, and never leave work waiting on a decision card. Make the call, pick the simplest reversible option, record it in rebirth-pulse DECISIONS.md and keep building. Anything that needs Alex's hands (accounts, real secrets, payment, domain verification, legal review) is built pluggable behind config and mocks and goes in a "Needs Alex" list in the final report. Budget is $0: never spend money or call a paid service live; build it switched off. When one option needs Alex and another doesn't, build the one that doesn't now.
+Never stop to ask Alex, and never leave work waiting on a decision card. Make the call, pick the simplest reversible option, record it in pulse-app DECISIONS.md and keep building. Anything that needs Alex's hands (accounts, real secrets, payment, domain verification, legal review) is built pluggable behind config and mocks and goes in a "Needs Alex" list in the final report. Budget is $0: never spend money or call a paid service live; build it switched off. When one option needs Alex and another doesn't, build the one that doesn't now.
 
 ## Pull requests
 
-Every change goes through a PR, and no PR waits for a person. Right after opening one, turn on auto-merge (squash; `gh pr merge --auto --squash` or the GitHub tool's auto-merge call). If GitHub refuses because `main` has no required checks for auto-merge to wait on, the thread that opened the PR stays on it and squash-merges it the moment CI is green. A red check is fixed in the same thread, then merged. Never leave a PR open for review and never ask Alex to merge. The only exception is a PR Alex names himself (currently rebirth-pulse #29).
+Every change goes through a PR, and no PR waits for a person. Right after opening one, turn on auto-merge (squash; `gh pr merge --auto --squash` or the GitHub tool's auto-merge call). If GitHub refuses because `main` has no required checks for auto-merge to wait on, the thread that opened the PR stays on it and squash-merges it the moment CI is green. A red check is fixed in the same thread, then merged. Never leave a PR open for review and never ask Alex to merge. The only exception is a PR Alex names himself (none at present).
 
 ## Working alongside other threads
 
@@ -38,7 +38,7 @@ Playwright is pinned to `1.63.0` (with an `overrides` entry for `playwright-core
 ## Where things live
 
 - `src/site.config.ts`: site URL, dashboard URL, contact email, GST flag. `signUpUrl(plan)` builds every call-to-action link: `<dashboard>/sign-up?plan=<id>`. The dashboard reads `plan` and shows its plan step.
-- `src/content/site.ts`: all copy, the four modules and the four plans. Plans mirror `packages/shared/src/plans.ts` in rebirth-pulse; change both together. A module with `live: false` or a plan with `available: false` shows "Coming soon" and the plan gets no buy button. Flip them only when the module has shipped in rebirth-pulse.
+- `src/content/site.ts`: all copy, the four modules and the four plans. Plans mirror `packages/shared/src/plans.ts` in pulse-app; change both together. A module with `live: false` or a plan with `available: false` shows "Coming soon" and the plan gets no buy button. Flip them only when the module has shipped in pulse-app.
 - `src/components/DashboardPreview.astro`: an illustration built from dashboard classes, with sample data and a visible "Sample data" caption.
 
 ## Rules
@@ -47,7 +47,7 @@ Playwright is pinned to `1.63.0` (with an `overrides` entry for `playwright-core
 - One call to action: "Start free". Prices are shown in full with currency, GST position and renewal terms (ACL).
 - WCAG 2.2 AA, reduced-motion aware, Lighthouse mobile 95+, works without JavaScript.
 - The privacy policy must name every provider that handles personal information. Update it when a module adds one.
-- `src/pages/terms.astro` is a plain-English draft that no lawyer has checked. It shows a "Draft" notice (`data-legal-review`, covered by a test); legal review is a "Needs Alex" item, so the notice and that test line stay until a review is recorded in rebirth-pulse DECISIONS.md. Keep its plan, renewal and cancelling wording in step with the pricing note and FAQ.
+- `src/pages/terms.astro` is a plain-English draft that no lawyer has checked. It shows a "Draft" notice (`data-legal-review`, covered by a test); legal review is a "Needs Alex" item, so the notice and that test line stay until a review is recorded in pulse-app DECISIONS.md. Keep its plan, renewal and cancelling wording in step with the pricing note and FAQ.
 
 ## Deploy
 

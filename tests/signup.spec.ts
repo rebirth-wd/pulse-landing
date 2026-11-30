@@ -1,7 +1,7 @@
 import { DASHBOARD, expect, test } from "./fixtures";
 
 // The flow under test: Get started -> dashboard sign-up carrying the chosen plan. The dashboard itself is a stub here;
-// its plan step is tested in rebirth-pulse (apps/api/e2e).
+// its plan step is tested in pulse-app (apps/api/e2e).
 
 test("every Start free button goes to dashboard sign-up on the Free plan", async ({ page }) => {
   await page.goto("/");
