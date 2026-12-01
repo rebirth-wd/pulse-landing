@@ -8,7 +8,7 @@ export const site = {
   /** The Pulse dashboard (sign in, sign up, plan choice). No trailing slash. */
   dashboardUrl: "https://rebirth-pulse-dashboard.alexharris0079.workers.dev",
   /** Public contact address shown in the footer and privacy policy. Empty hides the mailto links. */
-  contactEmail: "",
+  contactEmail: "info@rebirthwebdesign.com.au",
   /** True once Rebirth Web Design is GST-registered; changes the price note only (D40). */
   gst: false,
   /**
