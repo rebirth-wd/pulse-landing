@@ -1,9 +1,13 @@
 name: Deploy
 # Deploys the site to Cloudflare Workers static assets on every push to main and on manual "Run workflow".
+# Every three hours it also asks the Pulse API which tools each plan includes (pulse-app D61) and deploys again
+# only if that differs from what the live plan cards show, so the operator's changes reach this site by themselves.
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "23 */3 * * *"
 concurrency:
   group: deploy
   cancel-in-progress: false
@@ -22,9 +26,22 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Has the operator changed what a plan includes?
+        id: plans
+        if: github.event_name == 'schedule'
+        run: |
+          state=$(node scripts/fetch-plans.mjs --check)
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+          echo "Plan features compared with the live site: $state" >> "$GITHUB_STEP_SUMMARY"
       - run: npm ci
+        if: github.event_name != 'schedule' || steps.plans.outputs.state == 'changed'
+      - name: Read what each plan includes from the Pulse API
+        if: github.event_name != 'schedule' || steps.plans.outputs.state == 'changed'
+        run: node scripts/fetch-plans.mjs
       - run: npm run build
+        if: github.event_name != 'schedule' || steps.plans.outputs.state == 'changed'
       - name: wrangler deploy
+        if: github.event_name != 'schedule' || steps.plans.outputs.state == 'changed'
         # Fails, rather than passing quietly, when the two repo secrets are missing: a green run always means the
         # site was really deployed (D53).
         run: |
@@ -39,6 +56,7 @@ jobs:
           npx wrangler deploy
           echo "### Deployed" >> "$GITHUB_STEP_SUMMARY"
       - name: Check the live site
+        if: github.event_name != 'schedule' || steps.plans.outputs.state == 'changed'
         # Reads the site address from src/site.config.ts and fails the run if the live pages do not answer.
         run: |
           URL=$(grep -oE 'url: "https://[^"]+"' src/site.config.ts | head -1 | cut -d'"' -f2)

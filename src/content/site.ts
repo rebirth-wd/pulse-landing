@@ -1,8 +1,15 @@
 /**
  * All landing-page copy. Plans mirror the catalogue in pulse-app `packages/shared/src/plans.ts` (D32):
  * change the two together. `available: false` shows "Coming soon" and the button starts the Free plan instead.
+ *
+ * Which tools a plan includes is not typed here any more (pulse-app D61): the operator sets it in the Pulse
+ * console and `plan-features.ts` carries it, refreshed from the Pulse API on every deploy. While a plan has its
+ * default tools its hand-written bullets below are shown; once it differs, the bullets are built from its tools.
  */
+import { planFeatures } from "./plan-features";
+
 export type ModuleKey = "analytics" | "enquiries" | "content" | "ai";
+const MODULE_ORDER: ModuleKey[] = ["analytics", "enquiries", "content", "ai"];
 
 export const modules: { key: ModuleKey; name: string; text: string; points: string[]; live: boolean }[] = [
   {
@@ -37,8 +44,10 @@ export const modules: { key: ModuleKey; name: string; text: string; points: stri
   },
 ];
 
+export type PlanId = "free" | "leads" | "site" | "pro";
+
 export interface Plan {
-  id: "free" | "leads" | "site" | "pro";
+  id: PlanId;
   name: string;
   /** Whole Australian dollars per month. */
   price: number;
@@ -49,10 +58,40 @@ export interface Plan {
   recommended?: boolean;
 }
 
+/** A plan as typed here: its bullets are for `defaultModules`, the tools it has until the operator changes them. */
+interface PlanCopy extends Plan {
+  defaultModules: ModuleKey[];
+  /** Bullets that are not about a tool (e.g. "2 websites"): kept when the bullets are built from the tools. */
+  extras?: string[];
+}
+
+/** One bullet per tool, for a plan whose tools differ from its default. */
+const MODULE_BULLETS: Record<ModuleKey, string> = {
+  analytics: "Website analytics",
+  enquiries: "Enquiry form, lead inbox, alerts and follow-up reminders",
+  content: "Edit your gallery, products and blog",
+  ai: "AI drafts for replies, posts and photo descriptions",
+};
+
+const inOrder = (ms: readonly string[]) => MODULE_ORDER.filter((m) => ms.includes(m));
+const sameTools = (a: readonly string[], b: readonly string[]) => inOrder(a).join() === inOrder(b).join();
+
+/** The bullets for a plan that includes `tools`: its own copy while they are its default, otherwise one per tool. */
+export function includesFor(plan: PlanCopy, tools: readonly string[], live: (m: ModuleKey) => boolean): string[] {
+  if (sameTools(tools, plan.defaultModules)) return plan.includes;
+  const bullets = inOrder(tools).map((m) => (live(m) ? MODULE_BULLETS[m] : `${MODULE_BULLETS[m]} (coming soon)`));
+  return [...(bullets.length ? bullets : ["Your Pulse account and dashboard"]), ...(plan.extras ?? [])];
+}
+
+/** True while each plan has every tool of the plan before it, so "includes the ones before it" is true. */
+export function plansNest(features: Record<PlanId, readonly string[]>, order: readonly PlanId[]): boolean {
+  return order.every((id, i) => i === 0 || features[order[i - 1]!].every((m) => features[id].includes(m)));
+}
+
 /** False while website analytics is "Coming soon": the page must not promise visitor statistics until it is on (D53). */
 export const analyticsLive = modules.some((m) => m.key === "analytics" && m.live);
 
-export const plans: Plan[] = [
+export const planCopy: PlanCopy[] = [
   {
     id: "free",
     name: "Free",
@@ -61,6 +100,7 @@ export const plans: Plan[] = [
     includes: analyticsLive ? ["Website analytics"] : ["Your Pulse account and dashboard", "Website analytics when it arrives (coming soon)"],
     seats: "1 person",
     available: true,
+    defaultModules: ["analytics"],
   },
   {
     id: "leads",
@@ -71,6 +111,7 @@ export const plans: Plan[] = [
     seats: "3 people",
     available: true,
     recommended: true,
+    defaultModules: ["analytics", "enquiries"],
   },
   {
     id: "site",
@@ -80,6 +121,7 @@ export const plans: Plan[] = [
     includes: ["Everything in Leads", "Edit your gallery, products and blog"],
     seats: "5 people",
     available: true,
+    defaultModules: ["analytics", "enquiries", "content"],
   },
   {
     id: "pro",
@@ -89,8 +131,29 @@ export const plans: Plan[] = [
     includes: ["Everything in Site", "AI drafts for replies, posts and photo descriptions", "2 websites"],
     seats: "10 people",
     available: false,
+    defaultModules: ["analytics", "enquiries", "content", "ai"],
+    extras: ["2 websites"],
   },
 ];
+
+const isLive = (m: ModuleKey) => modules.some((x) => x.key === m && x.live);
+
+/** The plans as the page shows them: the copy above with the tools each plan includes right now. */
+export const plans: Plan[] = planCopy.map((p) => ({
+  id: p.id,
+  name: p.name,
+  price: p.price,
+  for: p.for,
+  includes: includesFor(p, planFeatures[p.id], isLive),
+  seats: p.seats,
+  available: p.available,
+  ...(p.recommended ? { recommended: true } : {}),
+}));
+
+const nested = plansNest(
+  planFeatures,
+  planCopy.map((p) => p.id),
+);
 
 export const copy = {
   home: {
@@ -125,7 +188,7 @@ export const copy = {
   pricing: {
     eyebrow: "Pricing",
     heading: "Simple monthly pricing",
-    lead: "Every plan includes the ones before it. No lock-in contract.",
+    lead: nested ? "Every plan includes the ones before it. No lock-in contract." : "Pick the plan with the tools you need. No lock-in contract.",
     /** Shown above the plans while `site.paymentsOpen` is false. */
     paymentsClosed: "Online payments aren't switched on yet, so every account starts on Free today. Nothing is charged.",
     paymentsClosedHint: "Payments open soon. Start free now and move up when they do.",

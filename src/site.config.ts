@@ -7,6 +7,8 @@ export const site = {
   makerLocation: "Bundaberg, Queensland",
   /** The Pulse dashboard (sign in, sign up, plan choice). No trailing slash. */
   dashboardUrl: "https://pulse-app-dashboard.alexharris0079.workers.dev",
+  /** The Pulse API. Read once per deploy by scripts/fetch-plans.mjs for what each plan includes; never by the page. */
+  apiUrl: "https://pulse-app-api.alexharris0079.workers.dev",
   /** Public contact address shown in the footer and privacy policy. Empty hides the mailto links. */
   contactEmail: "info@rebirthwebdesign.com.au",
   /** True once Rebirth Web Design is GST-registered; changes the price note only (D40). */
