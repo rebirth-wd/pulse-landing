@@ -2,7 +2,7 @@
  * All landing-page copy. Plans mirror the catalogue in pulse-app `packages/shared/src/plans.ts` (D32):
  * change the two together. `available: false` shows "Coming soon" and the button starts the Free plan instead.
  *
- * Which tools a plan includes is not typed here any more (pulse-app D61): the operator sets it in the Pulse
+ * Which tools a plan includes is not typed here any more (pulse-app D62): the operator sets it in the Pulse
  * console and `plan-features.ts` carries it, refreshed from the Pulse API on every deploy. While a plan has its
  * default tools its hand-written bullets below are shown; once it differs, the bullets are built from its tools.
  */

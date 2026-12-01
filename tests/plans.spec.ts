@@ -13,7 +13,7 @@ import { check, readPlans, refresh, render } from "../scripts/fetch-plans.mjs";
 // @rebirth-wd/shared package, so these checks fail when the two disagree. Prices are not in that package (they are
 // the pulse-app API var BILLING_PRICES_AUD), so the dollar amounts are not checked here.
 //
-// Which tools each plan includes is set in the Pulse operator console (pulse-app D61). The deploy reads it from the
+// Which tools each plan includes is set in the Pulse operator console (pulse-app D62). The deploy reads it from the
 // Pulse API into src/content/plan-features.ts; the copy committed in this repo is the default map, checked below.
 
 test("plans match the dashboard's catalogue: ids, names, seats and what is on sale", () => {

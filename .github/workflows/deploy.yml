@@ -1,6 +1,6 @@
 name: Deploy
 # Deploys the site to Cloudflare Workers static assets on every push to main and on manual "Run workflow".
-# Every three hours it also asks the Pulse API which tools each plan includes (pulse-app D61) and deploys again
+# Every three hours it also asks the Pulse API which tools each plan includes (pulse-app D62) and deploys again
 # only if that differs from what the live plan cards show, so the operator's changes reach this site by themselves.
 on:
   push:

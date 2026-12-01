@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Keeps the plan cards in step with the Pulse operator console (pulse-app D61) with no hand edits.
+ * Keeps the plan cards in step with the Pulse operator console (pulse-app D62) with no hand edits.
  *
  *   node scripts/fetch-plans.mjs            read GET <apiUrl>/v1/plans and rewrite src/content/plan-features.ts
  *   node scripts/fetch-plans.mjs --check    print "changed" or "same": does the API differ from the live site's /plan-features.json?
@@ -36,7 +36,7 @@ export function readSnapshot(body) {
 export function render(features) {
   const lines = PLAN_IDS.map((id) => `  ${id}: [${features[id].map((m) => JSON.stringify(m)).join(", ")}],`);
   return `// Written by scripts/fetch-plans.mjs when the site is deployed: which tools each plan includes right now, as set
-// in the Pulse operator console (pulse-app D61). Do not edit by hand. The copy committed here is the default map,
+// in the Pulse operator console (pulse-app D62). Do not edit by hand. The copy committed here is the default map,
 // the same as PLANS in @rebirth-wd/shared (tests/plans.spec.ts checks it), so local builds and CI never need the API.
 export const planFeatures = {
 ${lines.join("\n")}
