@@ -34,7 +34,7 @@ jobs:
             echo "The repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are missing." >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-          # One-off (pulse-app D59): renames the Worker in place; does nothing once it is called pulse-landing.
+          # One-off (pulse-app D60): renames the Worker in place; does nothing once it is called pulse-landing.
           bash scripts/rename-worker.sh rebirth-pulse-site pulse-landing
           npx wrangler deploy
           echo "### Deployed" >> "$GITHUB_STEP_SUMMARY"
