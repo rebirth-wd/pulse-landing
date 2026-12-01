@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "rebirth-pulse-site",
+  "name": "pulse-landing",
   "compatibility_date": "2026-11-20",
   // D8/D13: Workers static assets serve the Astro build. There is no Worker script.
   "assets": {
