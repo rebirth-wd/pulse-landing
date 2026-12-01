@@ -96,3 +96,15 @@ test("visitor statistics are only promised while website analytics is on", async
     expect(await page.locator('meta[name="description"]').getAttribute("content")).not.toMatch(/who visits/i);
   }
 });
+
+test("the contact address is in the footer, the privacy policy and the terms", async ({ page }) => {
+  test.skip(!site.contactEmail, "no contact address set");
+  for (const path of PAGES) {
+    await page.goto(path);
+    await expect(page.locator("footer").getByRole("link", { name: site.contactEmail }), path).toHaveAttribute("href", `mailto:${site.contactEmail}`);
+  }
+  for (const path of ["/privacy/", "/terms/"]) {
+    await page.goto(path);
+    await expect(page.locator(".ds-prose").getByRole("link", { name: site.contactEmail }), path).toHaveAttribute("href", `mailto:${site.contactEmail}`);
+  }
+});
