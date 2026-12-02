@@ -1,5 +1,5 @@
 import { expect, PAGES, test } from "./fixtures";
-import { analyticsLive, plans } from "../src/content/site";
+import { copy } from "../src/content/site";
 import { site } from "../src/site.config";
 
 for (const path of PAGES) {
@@ -18,17 +18,6 @@ for (const path of PAGES) {
     expect(errors).toEqual([]);
   });
 }
-
-test("home publishes SoftwareApplication offers for plans that can be had today and FAQPage for every question", async ({ page }) => {
-  await page.goto("/");
-  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
-  const app = ld["@graph"].find((t: { "@type": string }) => t["@type"] === "SoftwareApplication");
-  // An offer is a plan a person can get right now: on sale, and free or payable (D53).
-  const obtainable = plans.filter((p) => p.available && (p.price === 0 || site.paymentsOpen));
-  expect(app.offers.map((o: { name: string }) => o.name)).toEqual(obtainable.map((p) => p.name));
-  const faq = ld["@graph"].find((t: { "@type": string }) => t["@type"] === "FAQPage");
-  await expect(page.locator(".ds-faq details")).toHaveCount(faq.mainEntity.length);
-});
 
 test("unknown URL serves the 404 page", async ({ page }) => {
   await page.goto("/404/");
@@ -71,30 +60,32 @@ test("terms page is linked from the footer and carries the draft notice until le
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Terms of service");
   await expect(page.locator("[data-legal-review]")).toContainText("Draft");
   await expect(page.getByRole("heading", { name: "Your rights under the Australian Consumer Law" })).toBeVisible();
-  await expect(page.locator(".ds-prose")).toContainText("renews each month until you cancel");
+  // Pulse comes with the website and takes no payment (pulse-app D72), so the terms no longer describe plans that renew.
+  await expect(page.getByRole("heading", { name: "Fees and payment" })).toBeVisible();
+  await expect(page.locator(".ds-prose")).toContainText("Pulse is included with your website");
+  await expect(page.locator(".ds-prose")).not.toContainText(/Free plan|Stripe|renews each month/);
 });
 
-test("modules and plans that have shipped are not marked Coming soon", async ({ page }) => {
+test("the home page is a holding page: Pulse comes with a Rebirth website, with nothing to buy or sign up for (pulse-app D72)", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('#pricing [data-plan="site"]').getByText("Coming soon")).toHaveCount(0);
-  await expect(page.locator('[data-cta="plan-site"]')).toBeVisible();
-  await expect(page.locator('#pricing [data-plan="pro"]').getByText("Coming soon")).toHaveCount(1);
-});
-
-test("visitor statistics are only promised while website analytics is on", async ({ page }) => {
-  await page.goto("/");
-  const free = page.locator('#pricing [data-plan="free"]');
-  const soon = page.locator('[data-module="analytics"]').getByText("Coming soon");
-  if (analyticsLive) {
-    await expect(soon).toHaveCount(0);
-    await expect(free).toContainText("Website analytics");
-  } else {
-    await expect(soon).toHaveCount(1);
-    await expect(free).toContainText("coming soon");
-    await expect(page.locator(".hero")).not.toContainText(/see your visitors/i);
-    await expect(page.locator(".hero")).toContainText("Visitor statistics are coming soon");
-    expect(await page.locator('meta[name="description"]').getAttribute("content")).not.toMatch(/who visits/i);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(copy.home.heading);
+  const main = page.locator("main");
+  await expect(main.locator("[data-maker]")).toHaveAttribute("href", site.makerUrl);
+  await expect(main.getByRole("link", { name: "Client sign in" })).toHaveAttribute("href", `${site.dashboardUrl}/`);
+  if (site.contactEmail) await expect(main.locator('[data-cta="home"]')).toHaveAttribute("href", `mailto:${site.contactEmail}`);
+  // No prices, plans or sign-up anywhere on the site.
+  for (const path of PAGES) {
+    await page.goto(path);
+    await expect(page.locator("body"), path).not.toContainText(/Start free|\$\d|Pricing|Choose a plan/);
+    expect(await page.locator('a[href*="sign-up"]').count(), path).toBe(0);
   }
+  await expect(page.locator("#pricing, [data-plan], form")).toHaveCount(0);
+});
+
+test("the privacy policy no longer names a payment provider, because Pulse takes no payment", async ({ page }) => {
+  await page.goto("/privacy/");
+  await expect(page.locator(".ds-prose")).not.toContainText("Stripe");
+  await expect(page.locator(".ds-prose")).toContainText("Pulse never sees or stores card details");
 });
 
 test("the contact address is in the footer, the privacy policy and the terms", async ({ page }) => {

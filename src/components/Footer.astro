@@ -1,7 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 import { site } from "../site.config";
-import { ctaNav, primaryNav, signInNav } from "../lib/nav";
+import { ctaNav, signInNav } from "../lib/nav";
 const year = new Date().getFullYear();
 ---
 
@@ -10,17 +10,12 @@ const year = new Date().getFullYear();
     <div class="ds-footer__grid">
       <div>
         <Logo />
-        <p>The back office for your website. Made by {site.maker} in {site.makerLocation}.</p>
+        <p>The dashboard that comes with your website. Made by {site.maker} in {site.makerLocation}.</p>
       </div>
-      <nav aria-labelledby="site-menu">
-        <h2 id="site-menu" tabindex="-1">Menu</h2>
+      <nav aria-labelledby="footer-links">
+        <h2 id="footer-links">Links</h2>
         <ul>
-          {primaryNav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
-        </ul>
-      </nav>
-      <nav aria-labelledby="footer-account">
-        <h2 id="footer-account">Account</h2>
-        <ul>
+          <li><a href={site.makerUrl}>{site.maker}</a></li>
           <li><a href={ctaNav.href} data-cta="footer">{ctaNav.label}</a></li>
           <li><a href={signInNav.href}>{signInNav.label}</a></li>
           <li><a href="/privacy/">Privacy policy</a></li>
