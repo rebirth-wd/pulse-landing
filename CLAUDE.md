@@ -19,7 +19,7 @@ Every change goes through a PR, and no PR waits for a person. Right after openin
 ## Stack
 
 - Astro 7, static output, Cloudflare Workers static assets. No Worker script, no forms, no cookies, no third-party requests (a test enforces the last two).
-- `@rebirth-wd/design-system` from public npm, `data-theme="pulse"`. Tokens only: no raw colours, fonts or spacing in pages. `ds-lead` is the dashboard's lead card in the Pulse theme; use `.lede` for intro paragraphs.
+- `@rebirth-wd/design-system` from public npm, `data-theme="pulse"`, which is the Rebirth look (pulse-app D68: dark Midnight page, glass cards, white buttons, uppercase Oxanium headings, DM Sans text; the brand colour is a fill, text in it uses `--ds-color-accent-text`). Tokens only: no raw colours, fonts or spacing in pages. `ds-lead` is the dashboard's lead card in the Pulse theme; use `.lede` for intro paragraphs.
 
 ## Commands
 

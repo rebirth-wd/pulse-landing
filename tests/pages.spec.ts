@@ -38,10 +38,10 @@ test("unknown URL serves the 404 page", async ({ page }) => {
 
 test("Pulse theme tokens and self-hosted fonts reach the page", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".ds-nav__actions .ds-button").last()).toHaveCSS("background-color", "rgb(79, 51, 163)");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(245, 244, 250)");
+  await expect(page.locator(".ds-nav__actions .ds-button").last()).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(3, 6, 32)");
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.fonts.check("800 40px 'Bricolage Grotesque'"))).toBe(true);
+  expect(await page.evaluate(() => document.fonts.check("702 40px 'Oxanium'"))).toBe(true);
 });
 
 test("the site sets no cookies and loads nothing from other origins", async ({ page, context }) => {
