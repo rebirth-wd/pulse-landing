@@ -1,6 +1,8 @@
 # pulse-landing
 
-Marketing landing page for Rebirth Pulse. One job: get a small business to press "Start free" and land in the dashboard's sign-up with a plan chosen. Cross-repo rules (budget, workflow, compliance) are in the project instructions; decisions are in rebirth-wd/pulse-app DECISIONS.md (site: D8, D13, D14; plans: D32-D36).
+**Retired (pulse-app D72, 2026-12-02).** Pulse is no longer sold on its own: it comes with every website Rebirth Web Design builds, and it is advertised on the Rebirth Web Design site. This repo now serves a short holding page at `/` (what Pulse is, a link to Rebirth Web Design, an email link, client sign-in) plus `/privacy/` and `/terms/`, which the Pulse dashboard and client sites link to. No prices, plans, "Start free" or sign-up links: a test fails if one comes back. Cross-repo rules (budget, workflow, compliance) are in the project instructions; decisions are in rebirth-wd/pulse-app DECISIONS.md (site: D8, D13, D14; retired: D72).
+
+Before this Worker is deleted or the repo archived (both Needs Alex, never done by a thread): the privacy policy and terms need a new home, and pulse-app's repo variables `PULSE_PRIVACY_URL` and `PULSE_TERMS_URL` must point at it.
 
 ## Autonomy
 
@@ -37,22 +39,21 @@ Playwright is pinned to `1.63.0` (with an `overrides` entry for `playwright-core
 
 ## Where things live
 
-- `src/site.config.ts`: site URL, dashboard URL, contact email, GST flag, and `paymentsOpen` (false while pulse-app `BILLING_MODE` is `off`: the pricing section says payments are not on yet and paid-plan buttons read "Start free"; set it true in the same change that switches billing on). `signUpUrl(plan)` builds every call-to-action link: `<dashboard>/sign-up?plan=<id>`. The dashboard reads `plan` and shows its plan step.
-- `src/content/site.ts`: all copy, the four modules and the four plans. Plans mirror `packages/shared/src/plans.ts` in pulse-app; change both together. A module with `live: false` or a plan with `available: false` shows "Coming soon" and the plan gets no buy button. Flip them only when the module has shipped in pulse-app. `tests/plans.spec.ts` compares plan ids, names, seats and availability with the published `@rebirth-wd/shared` (a devDependency: bump it when pulse-app releases a plan change); prices are not in that package, so keep them in step with `BILLING_PRICES_AUD` by hand. While the analytics module is `live: false` (no analytics provider has credentials in production), the Free plan, hero and steps do not promise visitor statistics (`analyticsLive`, D53).
-- Which tools each plan includes is set by the operator in the dashboard at `/operator/plans` (pulse-app D62), not typed here. `src/content/plan-features.ts` carries it: the committed copy is the default map (a test compares it with `@rebirth-wd/shared`), and the deploy workflow rewrites it from the public `GET <apiUrl>/v1/plans` with `scripts/fetch-plans.mjs` before building. Never edit that file by hand. While a plan has its default tools its hand-written bullets in `site.ts` are shown; once it differs, `includesFor` builds one bullet per tool and the pricing lead stops saying "every plan includes the ones before it". The build publishes what it used at `/plan-features.json`; every three hours the deploy workflow compares that with the API and redeploys only if they differ. If the API cannot be read, the deploy keeps what the live site shows. The page itself never calls the API.
-- `src/components/DashboardPreview.astro`: an illustration built from dashboard classes, with sample data and a visible "Sample data" caption.
+- `src/site.config.ts`: site URL, `makerUrl` (the Rebirth Web Design site), dashboard URL and contact email.
+- `src/content/site.ts`: all copy. `src/lib/nav.ts`: the one call to action ("Get in touch", an email link) and "Client sign in".
+- `src/pages/index.astro` is the holding page (`data-holding`, which the deploy checks for on the live site).
 
 ## Rules
 
 - Never invent customers, testimonials, logos, statistics or delivery dates. Sample data is always labelled.
-- One call to action: "Start free". Prices are shown in full with currency, GST position and renewal terms (ACL).
+- One call to action: "Get in touch". No prices here: fees are quoted by Rebirth Web Design and paid to it directly.
 - WCAG 2.2 AA, reduced-motion aware, Lighthouse mobile 95+, works without JavaScript.
 - The privacy policy must name every provider that handles personal information. Update it when a module adds one.
-- `src/pages/terms.astro` is a plain-English draft that no lawyer has checked. It shows a "Draft" notice (`data-legal-review`, covered by a test); legal review is a "Needs Alex" item, so the notice and that test line stay until a review is recorded in pulse-app DECISIONS.md. Keep its plan, renewal and cancelling wording in step with the pricing note and FAQ.
+- `src/pages/terms.astro` is a plain-English draft that no lawyer has checked. It shows a "Draft" notice (`data-legal-review`, covered by a test); legal review is a "Needs Alex" item, so the notice and that test line stay until a review is recorded in pulse-app DECISIONS.md. Keep its fees wording in step with how Rebirth Web Design charges (pulse-app D72: a build fee and a monthly managed-hosting fee, paid directly).
 
 ## Deploy
 
-`.github/workflows/deploy.yml` runs `wrangler deploy` on push to `main` and on "Run workflow". It needs the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and fails with a clear message without them, so a green run always means a real deploy. After deploying it fetches `/`, `/privacy/` and `/terms/` from `site.url` and fails if any does not answer 200. Worker name `pulse-landing`.
+`.github/workflows/deploy.yml` runs `wrangler deploy` on push to `main` and on "Run workflow" (no schedule any more: nothing here follows the Pulse API). It needs the repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and fails with a clear message without them, so a green run always means a real deploy. After deploying it fetches `/`, `/privacy/` and `/terms/` from `site.url` and fails if any does not answer 200. Worker name `pulse-landing`.
 
 ## Security checks
 

@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { copy } from "../content/site";
 import { site } from "../site.config";
-const updated = new Date("2026-11-30");
+const updated = new Date("2026-12-02");
 ---
 
 <Base title={copy.privacy.title} description={copy.privacy.description}>
@@ -19,7 +19,7 @@ const updated = new Date("2026-11-30");
       <h2>What we collect</h2>
       <ul>
         <li><strong>Your account:</strong> your name, email address, business name and the people you invite to your business.</li>
-        <li><strong>Billing:</strong> if you choose a paid plan, your payment is taken by Stripe. We never see or store your card number.</li>
+        <li><strong>Payment:</strong> none through Pulse. You pay {site.maker} directly, as your invoice says, and Pulse never sees or stores card details.</li>
         <li>
           <strong>Enquiries from your website:</strong> what your customers type into your enquiry form (such as name, email, phone and message) and the
           pages they viewed before sending it. You are responsible for telling your customers how you use their details. We store them for you.
@@ -36,7 +36,7 @@ const updated = new Date("2026-11-30");
       <h2>This website</h2>
       <p>This website has no forms, sets no cookies and runs no advertising or tracking scripts.</p>
       <h2>Why we collect it</h2>
-      <p>To run your Pulse account, show you your enquiries and statistics, send you alerts about new enquiries, take payment for paid plans and give you support. We do not sell personal information or use it for advertising.</p>
+      <p>To run your Pulse account, show you your enquiries and statistics, send you alerts about new enquiries and give you support. We do not sell personal information or use it for advertising.</p>
       <h2>Who helps us run Pulse</h2>
       <p>We use these providers to deliver the service. Some store or process information outside Australia, including in the United States:</p>
       <ul>
@@ -45,7 +45,6 @@ const updated = new Date("2026-11-30");
         <li>Clerk (sign-in and accounts)</li>
         <li>Resend (sends email: alerts to you, confirmation emails to your customers, and problem reports you send us from the dashboard)</li>
         <li>Google (Gmail, where email sent to our contact address is read)</li>
-        <li>Stripe (payments, paid plans only)</li>
         <li>Google Analytics or Cloudflare Web Analytics (website statistics, only if you connect one)</li>
         <li>OpenRouter (writes a draft reply to an enquiry for you to check, only if we have switched that feature on for your business)</li>
       </ul>

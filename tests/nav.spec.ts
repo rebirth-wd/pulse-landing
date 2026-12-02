@@ -1,34 +1,34 @@
 import { expect, test } from "./fixtures";
+import { site } from "../src/site.config";
 
-test("nav links jump to their sections", async ({ page, isMobile }) => {
-  test.skip(isMobile, "desktop nav links are hidden on phones; the dock covers them");
+test("header: client sign-in and the one call to action", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the header's sign-in link is hidden on phones; the dock covers it");
   await page.goto("/");
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Pricing" }).click();
-  await expect(page).toHaveURL(/#pricing$/);
-  await expect(page.locator("#pricing-title")).toBeInViewport();
+  const header = page.locator("header.ds-nav");
+  await expect(header.getByRole("link", { name: "Client sign in" })).toHaveAttribute("href", `${site.dashboardUrl}/`);
+  await expect(header.locator('[data-cta="nav"]')).toHaveText("Get in touch");
 });
 
-test("mobile dock opens the menu sheet and a link closes it", async ({ page, isMobile }) => {
+test("mobile dock: client sign-in and get in touch", async ({ page, isMobile }) => {
   test.skip(!isMobile, "dock is phone-only");
   await page.goto("/");
   const dock = page.getByRole("navigation", { name: "Quick actions" });
   await expect(dock).toBeVisible();
-  await dock.getByRole("button", { name: "Menu" }).click();
-  const sheet = page.getByRole("dialog", { name: "Menu" });
-  await expect(sheet).toBeVisible();
-  await sheet.getByRole("link", { name: "Pricing" }).click();
-  await expect(sheet).toBeHidden();
-  await expect(page).toHaveURL(/#pricing$/);
+  await expect(dock.getByRole("link", { name: "Client sign in" })).toHaveAttribute("href", `${site.dashboardUrl}/`);
+  await expect(dock.locator('[data-cta="dock"]')).toHaveText("Get in touch");
+});
+
+test("client sign-in opens the dashboard", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("main").getByRole("link", { name: "Client sign in" }).click();
+  await expect(page.getByRole("heading", { name: "Dashboard stub" })).toBeVisible();
 });
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
-  test("the page works: dock Menu jumps to the footer menu, plan links are plain links", async ({ page, isMobile }) => {
+  test("the page works: every action is a plain link", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator('[data-cta="plan-free"]')).toHaveAttribute("href", /\/sign-up\?plan=free$/);
-    test.skip(!isMobile, "dock is phone-only");
-    await page.getByRole("navigation", { name: "Quick actions" }).getByRole("link", { name: "Menu" }).click();
-    await expect(page).toHaveURL(/#site-menu$/);
-    await expect(page.locator("#site-menu")).toBeInViewport();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator('[data-cta="home"]')).toHaveAttribute("href", /^(mailto:|https:)/);
   });
 });

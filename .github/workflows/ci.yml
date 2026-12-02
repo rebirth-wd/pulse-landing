@@ -22,7 +22,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npx playwright install --with-deps chromium
-      - run: npm test # Playwright: pages, a11y, motion, nav, sign-up links
+      - run: npm test # Playwright: pages, a11y, motion, nav
 
   lighthouse:
     # Mobile Lighthouse on the built site. Fails under 95 in any category.

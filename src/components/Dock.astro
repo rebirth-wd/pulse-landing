@@ -1,11 +1,9 @@
 ---
-import Icon from "./Icon.astro";
 import { ctaNav, signInNav } from "../lib/nav";
 ---
 
-<!-- Mobile bottom dock (D14). "Menu" jumps to the footer links without JS and opens a sheet with JS. -->
+<!-- Mobile bottom dock (D14): the two things a visitor can do here. -->
 <nav class="ds-dock" aria-label="Quick actions">
-  <a class="ds-button ds-button--soft" href="#site-menu" data-menu-open><Icon name="menu" size={18} /> Menu</a>
   <a class="ds-button ds-button--soft" href={signInNav.href}>{signInNav.label}</a>
   <a class="ds-button" href={ctaNav.href} data-cta="dock">{ctaNav.label}</a>
 </nav>

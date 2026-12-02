@@ -11,12 +11,6 @@ for (const path of [...PAGES, "/404/"]) {
   });
 }
 
-test("axe: open FAQ answers", async ({ page }) => {
-  await page.goto("/");
-  for (const d of await page.locator("details summary").all()) await d.click();
-  expect((await new AxeBuilder({ page }).withTags(TAGS).analyze()).violations).toEqual([]);
-});
-
 test("interactive targets are at least 24x24 px (WCAG 2.5.8)", async ({ page }) => {
   for (const path of PAGES) {
     await page.goto(path);
@@ -39,12 +33,4 @@ test("skip link is the first tab stop and moves focus to main", async ({ page })
   await expect(skip).toBeInViewport();
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
-});
-
-test("the dashboard picture is one labelled image with nothing focusable inside", async ({ page }) => {
-  await page.goto("/");
-  const img = page.getByRole("img", { name: /Pulse dashboard with sample data/ });
-  await expect(img).toBeVisible();
-  await expect(img.locator("a, button, [tabindex]")).toHaveCount(0);
-  await expect(page.locator(".preview figcaption")).toHaveText("Sample data, shown for illustration.");
 });

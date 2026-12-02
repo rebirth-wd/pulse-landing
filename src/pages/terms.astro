@@ -1,14 +1,13 @@
 ---
 /*
- * DRAFT FOR LEGAL REVIEW. Plain-English template written from how Pulse works today (plans, monthly renewal, cancelling,
- * tenant data). It has not been checked by a lawyer. Keep the notice below until it has, then remove it and this comment.
- * Facts that must stay in step with the product: the pricing note on the home page, the FAQ answers on cancelling and
- * downgrading, and privacy.astro.
+ * DRAFT FOR LEGAL REVIEW. Plain-English template written from how Pulse works today (pulse-app D72: it comes with a
+ * website Rebirth Web Design builds and manages; fees are agreed and paid outside Pulse). It has not been checked by a
+ * lawyer. Keep the notice below until it has, then remove it and this comment. Keep it in step with privacy.astro.
  */
 import Base from "../layouts/Base.astro";
 import { copy } from "../content/site";
 import { site } from "../site.config";
-const updated = new Date("2026-11-30");
+const updated = new Date("2026-12-02");
 ---
 
 <Base title={copy.terms.title} description={copy.terms.description}>
@@ -19,10 +18,11 @@ const updated = new Date("2026-11-30");
     </header>
     <div class="ds-prose">
       <p class="ds-alert" data-legal-review role="note">
-        <strong>Draft.</strong> These terms are being reviewed and may change before paid plans go on sale.
+        <strong>Draft.</strong> These terms are being reviewed and may change.
       </p>
       <p>
-        {site.name} is a service run by {site.maker}, {site.makerLocation} ("we", "us"). These terms apply when you create an account or use Pulse. If
+        {site.name} is a service run by {site.maker}, {site.makerLocation} ("we", "us"). Pulse is the
+        dashboard that comes with a website we build and look after for you. These terms apply when you sign in to or use Pulse. If
         you use Pulse for a business, you agree to them on behalf of that business.
       </p>
 
@@ -33,24 +33,22 @@ const updated = new Date("2026-11-30");
         <li>The details you give us must be accurate, including your business name and website address.</li>
       </ul>
 
-      <h2>Plans and payment</h2>
+      <h2>Fees and payment</h2>
       <ul>
-        <li>The Free plan costs nothing and needs no card.</li>
+        <li>Pulse is included with your website. It is not sold on its own and there is nothing to buy or pay inside Pulse.</li>
         <li>
-          Paid plans are charged in Australian dollars, monthly in advance, at the price shown when you choose the plan{
-            site.gst ? ", including GST" : ". No GST is charged"
-          }. Payment is taken by Stripe.
+          What you pay us is set out in the quote or agreement for your website: a one-off fee to build it, and a monthly fee for managed hosting,
+          which covers hosting, updates, backups and security patches.
         </li>
-        <li>A paid plan renews each month until you cancel.</li>
-        <li>If we change the price of your plan, we will tell you by email at least 30 days before the new price applies to you.</li>
-        <li>If a payment fails, we may move your account to the Free plan or pause it until the payment is made.</li>
+        <li>You pay {site.maker} directly, in the way your invoice says. Pulse never takes or stores card details.</li>
+        <li>If we change your monthly fee, we will tell you by email at least 30 days before the new fee applies to you.</li>
+        <li>If an invoice stays unpaid, we may pause your dashboard until it is paid. Enquiries from your website are still kept while it is paused.</li>
       </ul>
 
-      <h2>Changing or cancelling your plan</h2>
+      <h2>Changing or ending your service</h2>
       <p>
-        You can change or cancel your plan yourself from the Plan page at any time. When you cancel a paid plan it stays on until the end of the month
-        you have paid for, then your account moves to the Free plan. We do not refund part of a month, except where the Australian Consumer Law
-        requires a refund.
+        Which tools are switched on in your dashboard is agreed with us; ask us to add or remove one. You can end your managed hosting by telling us,
+        on the notice set out in your agreement. We do not refund part of a month, except where the Australian Consumer Law requires a refund.
       </p>
 
       <h2>Your content and your customers' details</h2>
@@ -62,7 +60,7 @@ const updated = new Date("2026-11-30");
           You are responsible for telling your own customers how you use their details, and for following the privacy and spam laws that apply to
           your business. Our <a href="/privacy/">privacy policy</a> explains what we do with the information we hold.
         </li>
-        <li>If you move to the Free plan, your enquiries are kept. You can ask us to close your account and delete its data.</li>
+        <li>You can ask us for a copy of your data, or to close your account and delete its data.</li>
       </ul>
 
       <h2>Fair use</h2>

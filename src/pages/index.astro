@@ -1,109 +1,26 @@
 ---
 import Base from "../layouts/Base.astro";
-import SectionHead from "../components/SectionHead.astro";
-import DashboardPreview from "../components/DashboardPreview.astro";
-import PlanCard from "../components/PlanCard.astro";
 import Icon from "../components/Icon.astro";
-import { copy, modules, plans } from "../content/site";
-import { signUpUrl, site } from "../site.config";
+import { copy } from "../content/site";
+import { ctaNav, signInNav } from "../lib/nav";
+import { site } from "../site.config";
 
 const p = copy.home;
-const app = {
-  "@type": "SoftwareApplication",
-  name: site.name,
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web",
-  description: p.description,
-  url: site.url,
-  provider: { "@id": `${site.url}/#org` },
-  offers: plans.filter((pl) => pl.available && (pl.price === 0 || site.paymentsOpen)).map((pl) => ({ "@type": "Offer", name: pl.name, price: String(pl.price), priceCurrency: "AUD" })),
-};
-const faqSchema = {
-  "@type": "FAQPage",
-  mainEntity: copy.faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-};
 ---
 
-<Base title={p.title} description={p.description} schema={[app, faqSchema]}>
-  <section class="hero ds-container" aria-labelledby="hero-title">
-    <div class="hero__main">
+<Base title={p.title} description={p.description}>
+  <div class="ds-container" data-holding>
+    <header class="page-head">
       <span class="ds-eyebrow">{p.eyebrow}</span>
-      <h1 class="hero__title" id="hero-title">{p.heading[0]} <em>{p.heading[1]}</em></h1>
+      <h1>{p.heading}</h1>
       <p class="lede">{p.lead}</p>
+      <p class="lede">{p.next}</p>
       <div class="hero__cta">
-        <a class="ds-button" href={signUpUrl("free")} data-cta="hero">{p.cta} <Icon name="arrow" size={18} /></a>
-        <p class="ds-hint">{p.ctaHint}</p>
+        <a class="ds-button" href={ctaNav.href} data-cta="home">{ctaNav.label} <Icon name="arrow" size={18} /></a>
+        <a class="ds-button ds-button--ghost" href={site.makerUrl} data-maker>{site.maker}</a>
       </div>
-      <ul class="ds-trust">
-        {p.trust.map((t) => <li><b>{t.strong}</b> {t.text}</li>)}
-      </ul>
-    </div>
-    <DashboardPreview />
-  </section>
-
-  <section class="ds-section ds-container" id="features" aria-labelledby="features-title">
-    <SectionHead eyebrow={copy.features.eyebrow} heading={copy.features.heading} lead={copy.features.lead} id="features-title" />
-    <div class="ds-grid">
-      {
-        modules.map((m) => (
-          <article class="ds-card feature" data-module={m.key}>
-            <div class="feature__head">
-              <h3>{m.name}</h3>
-              {!m.live && <span class="ds-badge">Coming soon</span>}
-            </div>
-            <p>{m.text}</p>
-            <ul class="check-list">
-              {m.points.map((pt) => <li><Icon name="check" size={18} /> <span>{pt}</span></li>)}
-            </ul>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="ds-section ds-container" id="how" aria-labelledby="how-title">
-    <SectionHead eyebrow={copy.how.eyebrow} heading={copy.how.heading} id="how-title" />
-    <ol class="ds-steps">
-      {copy.how.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
-    </ol>
-  </section>
-
-  <section class="ds-section ds-container" id="pricing" aria-labelledby="pricing-title">
-    <SectionHead eyebrow={copy.pricing.eyebrow} heading={copy.pricing.heading} lead={copy.pricing.lead} id="pricing-title" />
-    {!site.paymentsOpen && <p class="ds-alert payments-closed" role="note" data-payments-closed>{copy.pricing.paymentsClosed}</p>}
-    <div class="ds-grid plans">
-      {plans.map((pl) => <PlanCard plan={pl} />)}
-    </div>
-    <p class="pricing-note">
-      Prices are in Australian dollars per month{site.gst ? " and include GST" : ". No GST is charged"}. Paid plans renew monthly until you cancel.
-    </p>
-  </section>
-
-  <section class="ds-section ds-container" id="faq" aria-labelledby="faq-title">
-    <div class="split">
-      <SectionHead eyebrow={copy.faq.eyebrow} heading={copy.faq.heading} id="faq-title" />
-      <div class="ds-faq">
-        {
-          copy.faq.items.map((f) => (
-            <details id={`faq-${f.id}`}>
-              <summary>{f.q}</summary>
-              <div class="ds-faq__answer"><p>{f.a}</p></div>
-            </details>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="ds-section ds-container" aria-labelledby="cta-heading">
-    <div class="ds-cta-band">
-      <div>
-        <h2 id="cta-heading">{copy.closing.heading}</h2>
-        <p>{copy.closing.text}</p>
-      </div>
-      <div class="ds-cta-band__actions">
-        <a class="ds-button" href={signUpUrl("free")} data-cta="closing">{p.cta}</a>
-      </div>
-    </div>
-  </section>
+      {site.contactEmail && <p class="ds-hint">Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>}
+      <p class="ds-hint">{p.client} <a href={signInNav.href}>{signInNav.label}</a></p>
+    </header>
+  </div>
 </Base>
